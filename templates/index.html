@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">PLAN · TRACK · COMPLETE</div>
+  <h1>Make every study task count.</h1>
+  <p>Keep your assignments, practice work and daily goals organised in one simple dashboard.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('register') }}">Get started</a>
+    <a class="button secondary" href="{{ url_for('login') }}">Log in</a>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><span>01</span><h3>Your own account</h3><p>Register securely and access your personal task list.</p></article>
+  <article class="feature"><span>02</span><h3>Track progress</h3><p>Mark tasks as pending or completed whenever you need.</p></article>
+  <article class="feature"><span>03</span><h3>Database + API</h3><p>Tasks are stored in a database and available through REST API routes.</p></article>
+</section>
+{% endblock %}

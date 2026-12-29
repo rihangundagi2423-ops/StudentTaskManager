@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · StudentTask{% endblock %}
+{% block content %}
+<section class="dash-head">
+  <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Hello, {{ current_user.name }}.</h1><p class="muted">A clear plan makes studying easier. What needs to get done?</p></div>
+  <div class="stat"><strong>{{ tasks|length }}</strong><span>Total tasks</span></div>
+</section>
+<section class="panel">
+  <h2>Add a task</h2>
+  <form method="post" action="{{ url_for('add_task') }}" class="add-form">
+    <input name="title" maxlength="160" required placeholder="Task title (e.g. Complete Python assignment)">
+    <input name="description" placeholder="Short description (optional)">
+    <button class="button" type="submit">Add task</button>
+  </form>
+</section>
+<section class="task-section">
+  <div class="section-title"><h2>Your tasks</h2><span>{{ tasks|selectattr('status', 'equalto', 'Completed')|list|length }} completed</span></div>
+  {% if tasks %}
+    <div class="task-list">
+    {% for task in tasks %}
+      <article class="task {{ 'done' if task.status == 'Completed' else '' }}">
+        <div class="task-main"><h3>{{ task.title }}</h3><p>{{ task.description or 'No description added.' }}</p><span class="status">{{ task.status }}</span></div>
+        <div class="task-actions">
+          <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}"><button class="small-button" type="submit">{{ 'Mark pending' if task.status == 'Completed' else 'Complete' }}</button></form>
+          <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?')"><button class="small-button danger" type="submit">Delete</button></form>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><div class="empty-icon">✓</div><h3>No tasks yet</h3><p>Add your first task above to get started.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
